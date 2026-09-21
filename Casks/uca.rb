@@ -6,25 +6,25 @@ cask "uca" do
     end
   end
 
-  version "0.9.3"
+  version "0.9.4"
 
   on_macos do
     on_arm do
-      sha256 "d89c6c2d5a5846f170eeef911e79cf0ea600c089e17af3972badb131edbb3b09"
+      sha256 "470a3dab2e44897b750bb560318f03aa49296d970fc50c70ba9a4fadc2c4ddb4"
       url "https://github.com/chhoumann/uca/releases/download/v#{version}/uca_#{version}_darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "d20627aee711fc2f7fa70c26bcdef6eaef1dc8b49f5ad283439a47247bbd715a"
+      sha256 "8a1e1cd5b0d69403fb6303f18939c61b4ebc91a5dbccd11d9186868c9cf33e07"
       url "https://github.com/chhoumann/uca/releases/download/v#{version}/uca_#{version}_darwin_amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "c03c9f697d73a304495f40225a062daee0352d03a0b74e846407d3cfb347c1a0"
+      sha256 "b0b4ff47f0581c238768a5597d2d6abdbac9461feac550d649d8dc47dbf1b181"
       url "https://github.com/chhoumann/uca/releases/download/v#{version}/uca_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "fbe95748de392eee3ace3cb4ed9debdcd21b76fd02f8a32bc91ce2a94006c44a"
+      sha256 "a715b11f763524478d488c1150664b8a19ab8c74ae1a7b838d8ba8ac0d33157f"
       url "https://github.com/chhoumann/uca/releases/download/v#{version}/uca_#{version}_linux_amd64.tar.gz"
     end
   end
