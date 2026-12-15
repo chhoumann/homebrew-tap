@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # 2026.12.14.1
+        with:
+          stable: true
+          brew-gh-api-token: ""
+
+      - name: Validate tap
+        run: |
+          brew readall chhoumann/tap
+          brew style chhoumann/tap
+          brew audit --cask chhoumann/tap/uca
+          brew fetch --cask --all-platforms chhoumann/tap/uca
+
+      - name: Install and verify uca
+        run: |
+          brew install --cask chhoumann/tap/uca
+          expected=$(brew info --cask --json=v2 chhoumann/tap/uca | jq -er '.casks[0].version')
+          actual=$(uca --version)
+          echo "Expected $expected, got $actual"
+          test "$actual" = "$expected"
+
+      - name: Verify uninstall
+        run: |
+          brew uninstall --cask chhoumann/tap/uca
+          binary="$(brew --prefix)/bin/uca"
+          test ! -e "$binary"
+          test ! -L "$binary"
