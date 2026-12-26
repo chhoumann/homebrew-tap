@@ -25,24 +25,34 @@ jobs:
           stable: true
           brew-gh-api-token: ""
 
+      # Each cask must install a command of the same name whose --version ends in the version.
       - name: Validate tap
         run: |
           brew readall chhoumann/tap
           brew style chhoumann/tap
-          brew audit --cask chhoumann/tap/uca
-          brew fetch --cask --all-platforms chhoumann/tap/uca
+          for file in Casks/*.rb; do
+            cask="chhoumann/tap/$(basename "$file" .rb)"
+            brew audit --cask "$cask"
+            brew fetch --cask --all-platforms "$cask"
+          done
 
-      - name: Install and verify uca
+      - name: Install and verify casks
         run: |
-          brew install --cask chhoumann/tap/uca
-          expected=$(brew info --cask --json=v2 chhoumann/tap/uca | jq -er '.casks[0].version')
-          actual=$(uca --version)
-          echo "Expected $expected, got $actual"
-          test "$actual" = "$expected"
+          for file in Casks/*.rb; do
+            name=$(basename "$file" .rb)
+            brew install --cask "chhoumann/tap/$name"
+            expected=$(brew info --cask --json=v2 "chhoumann/tap/$name" | jq -er '.casks[0].version')
+            actual=$("$(brew --prefix)/bin/$name" --version)
+            echo "$name: expected $expected, got $actual"
+            test "${actual##* }" = "$expected"
+          done
 
       - name: Verify uninstall
         run: |
-          brew uninstall --cask chhoumann/tap/uca
-          binary="$(brew --prefix)/bin/uca"
-          test ! -e "$binary"
-          test ! -L "$binary"
+          for file in Casks/*.rb; do
+            name=$(basename "$file" .rb)
+            brew uninstall --cask "chhoumann/tap/$name"
+            binary="$(brew --prefix)/bin/$name"
+            test ! -e "$binary"
+            test ! -L "$binary"
+          done
