@@ -27,6 +27,9 @@ jobs:
 
       # Each cask must install a command of the same name whose --version ends in the version.
       - name: Validate tap
+        env:
+          # A cask's platform archives share one cache symlink, which parallel downloads race to create.
+          HOMEBREW_DOWNLOAD_CONCURRENCY: 1
         run: |
           brew readall chhoumann/tap
           brew style chhoumann/tap
