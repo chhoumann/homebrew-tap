@@ -59,3 +59,18 @@ jobs:
             test ! -e "$binary"
             test ! -L "$binary"
           done
+
+      - name: Check, install and test formulae
+        run: |
+          shopt -s nullglob
+          for file in Formula/*.rb; do
+            formula="chhoumann/tap/$(basename "$file" .rb)"
+            brew audit --strict "$formula"
+            # Of all platforms, because installing checks only the file for this one.
+            awk -F'"' '/ url /{u=$2} / sha256 /{print $2, u}' "$file" | while read -r sum url; do
+              [ "$(curl -fsSL "$url" | shasum -a 256)" = "$sum  -" ] || { echo "::error::Wrong checksum: $url"; exit 1; }
+            done
+            brew install "$formula"
+            brew test "$formula"
+            brew uninstall "$formula"
+          done

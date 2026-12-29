@@ -1,6 +1,6 @@
 # chhoumann/tap
 
-Homebrew casks for macOS and Linux.
+Homebrew casks and formulae for macOS and Linux.
 
 [uca](https://github.com/chhoumann/uca) updates multiple coding agent CLIs with one command:
 
@@ -12,6 +12,12 @@ brew install --cask chhoumann/tap/uca
 
 ```sh
 brew install --cask chhoumann/tap/codex-threads
+```
+
+[deskbox](https://github.com/chhoumann/deskbox) gives coding agents private Linux desktops to test GUI apps in. It needs Docker:
+
+```sh
+brew install chhoumann/tap/deskbox
 ```
 
 To add the tap separately, run `brew tap chhoumann/tap`.
