@@ -5,22 +5,22 @@ class Deskbox < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/chhoumann/deskbox/releases/download/v0.5.0/deskbox-Darwin-arm64.tar.gz"
-      sha256 "78ad91da7a1cff054dc01cc55c6bbaedd6d700110e3cd649549752dc34497654"
+      url "https://github.com/chhoumann/deskbox/releases/download/v0.5.1/deskbox-Darwin-arm64.tar.gz"
+      sha256 "9fb9e1b825e13c0b19aed838ba20ad8c6f712f23fb427b28dce40301cc049819"
     end
     on_intel do
-      url "https://github.com/chhoumann/deskbox/releases/download/v0.5.0/deskbox-Darwin-x86_64.tar.gz"
-      sha256 "19d4c759ccdbf9829e1dda20d443c148fcf76da0b82f1d69700625c366d599f9"
+      url "https://github.com/chhoumann/deskbox/releases/download/v0.5.1/deskbox-Darwin-x86_64.tar.gz"
+      sha256 "313cd01ec3529cfd9a4ed76aab58385ffa04df7d1a879204f9b69961fd272472"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/chhoumann/deskbox/releases/download/v0.5.0/deskbox-Linux-aarch64.tar.gz"
-      sha256 "38fbede33357e29419ec2cec9e954e33ce06673bb9f7d2903ce72e22dd104cdf"
+      url "https://github.com/chhoumann/deskbox/releases/download/v0.5.1/deskbox-Linux-aarch64.tar.gz"
+      sha256 "d074b8780745ab819601229053aca117ec5b21b25279731f2bda24ff9b176cc6"
     end
     on_intel do
-      url "https://github.com/chhoumann/deskbox/releases/download/v0.5.0/deskbox-Linux-x86_64.tar.gz"
-      sha256 "0d3aabbbe4bd9eaacc857b4a59bb06e6e6c442bf07bcb39b1028b86d85e13df9"
+      url "https://github.com/chhoumann/deskbox/releases/download/v0.5.1/deskbox-Linux-x86_64.tar.gz"
+      sha256 "eae67d9d18f0c106d92d50a7dc097d325b5077124576396f94f44184ddc8600e"
     end
   end
 
